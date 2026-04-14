@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Vegas | Pramogų Sostinė</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Teko:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Kintamieji - Spalvų paletė ir šriftai */
+        :root {
+            --bg-color: #0a0a0f;
+            --surface-color: #12121a;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-gold: #ffd700;
+            --font-main: 'Montserrat', sans-serif;
+            --font-accent: 'Teko', sans-serif;
+        }
+
+        /* Baziniai stiliai (Reset) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigacija */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 0, 255, 0.2);
+        }
+
+        .logo {
+            font-family: var(--font-accent);
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            text-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink);
+        }
+
+        /* Hero Sekcija */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Las_Vegas_Strip_panorama_by_Night.jpg/2560px-Las_Vegas_Strip_panorama_by_Night.jpg') center/cover no-repeat;
+            background-color: var(--bg-color);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(10, 10, 15, 0.3) 0%, rgba(10, 10, 15, 0.9) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-accent);
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px var(--neon-cyan),
+                0 0 40px var(--neon-cyan),
+                0 0 80px var(--neon-cyan);
+            animation: pulsate 2s infinite alternate;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            color: var(--text-muted);
+        }
+
+        /* Call To Action Mygtukas */
+        .btn-neon {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--neon-gold);
+            border: 2px solid var(--neon-gold);
+            border-radius: 5px;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--neon-gold), inset 0 0 10px var(--neon-gold);
+        }
+
+        .btn-neon:hover {
+            background: var(--neon-gold);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--neon-gold), 0 0 40px var(--neon-gold), inset 0 0 10px var(--neon-gold);
+        }
+
+        /* Pramogų Sekcija */
+        .entertainment {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--font-accent);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .entertainment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .info-card {
+            background-color: var(--surface-color);
+            padding: 40px 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+            border-color: var(--neon-cyan);
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--neon-cyan);
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Galerijos Sekcija */
+        .gallery-section {
+            padding: 80px 20px 120px;
+            background-color: #050508;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .gallery-section .section-title {
+            text-align: center;
+            text-shadow: 0 0 10px var(--neon-gold);
+            margin-bottom: 50px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 350px;
+            cursor: pointer;
+            background-color: #1a1a24; /* Pridėtas fonas, jei nuotrauka neužsikrauna */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: brightness(0.7);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            transition: bottom 0.4s ease;
+            opacity: 0;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            bottom: 0;
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-family: var(--font-accent);
+            font-size: 1.8rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        /* Animacija Hero tekstui */
+        @keyframes pulsate {
+            100% {
+                text-shadow: 
+                0 0 4px #fff,
+                0 0 11px #fff,
+                0 0 19px var(--neon-cyan),
+                0 0 40px var(--neon-cyan),
+                0 0 80px var(--neon-cyan);
+            }
+            0% {
+                text-shadow: 
+                0 0 2px #fff,
+                0 0 4px #fff,
+                0 0 6px var(--neon-cyan),
+                0 0 10px var(--neon-cyan),
+                0 0 45px var(--neon-cyan);
+            }
+        }
+
+        /* Poraštė */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--surface-color);
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 0, 255, 0.2);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive dizainas mobiliesiems ir planšetėms */
+        @media (max-width: 992px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            .entertainment {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigacija -->
+    <header>
+        <div class="logo">Vegas</div>
+    </header>
+
+    <!-- Hero Sekcija -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Patirk Las Vegaso Magiją</h1>
+            <p>Atrask miestą, kuris niekada nemiega. Ryškiausios šviesos, prabangiausi kazino ir pasaulinio lygio šou laukia tavo vizito.</p>
+            <a href="#explore" class="btn-neon">Pradėti kelionę</a>
+        </div>
+    </section>
+
+    <!-- Pramogų Sekcija -->
+    <section id="explore" class="entertainment">
+        <h2 class="section-title">Nesibaigiančios Pramogos</h2>
+        <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto;">Pabuskite neįtikėtinų įspūdžių pasaulyje. Nuo aukštų statymų prabangiuose kazino iki kvapą gniaužiančių akrobatų pasirodymų.</p>
+        
+        <div class="entertainment-grid">
+            <div class="info-card">
+                <h3>Kazino ir Lošimai</h3>
+                <p>Išbandykite savo sėkmę pasaulinio garso kazino salėse. Čia rasite tūkstančius lošimo automatų, pokerio turnyrų bei ruletės stalų su aukščiausio lygio aptarnavimu.</p>
+            </div>
+            <div class="info-card">
+                <h3>Pasaulinio Lygio Šou</h3>
+                <p>Nuo „Cirque du Soleil“ iki reziduojančių muzikos megažvaigždžių – Las Vegasas siūlo tokią pasirodymų įvairovę, kurios nerasite niekur kitur pasaulyje.</p>
+            </div>
+            <div class="info-card">
+                <h3>Naktinis Gyvenimas</h3>
+                <p>Šokite iki paryčių išskirtiniuose naktiniuose ir paplūdimio klubuose, kur muziką groja žinomiausi planetos didžėjai po neoninėmis dykumos naktų šviesomis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerijos Sekcija -->
+    <section class="gallery-section">
+        <h2 class="section-title">Ikoninės Vietos</h2>
+        <div class="gallery">
+            <!-- 1 Nuotrauka -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?w=800&q=80" alt="Las Vegas Strip">
+                <div class="gallery-overlay">
+                    <h4>Las Vegas Strip</h4>
+                    <p>Ikoninis miesto bulvaras naktį</p>
+                </div>
+            </div>
+            <!-- 2 Nuotrauka -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1571216654904-45e054ba81f6?w=800&q=80" alt="Bellagio Fontanai">
+                <div class="gallery-overlay">
+                    <h4>Bellagio Fontanai</h4>
+                    <p>Šokantis vandens ir šviesos šou</p>
+                </div>
+            </div>
+            <!-- 3 Nuotrauka -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1581351114352-7235db07db29?w=800&q=80" alt="Miesto šviesos">
+                <div class="gallery-overlay">
+                    <h4>Miesto Šviesos</h4>
+                    <p>Las Vegaso naktinis gyvenimas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Poraštė -->
+    <footer>
+        <p>&copy; 2026 Las Vegaso Magija. Visos teisės saugomos.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Dizainas sukurtas naudojant tik HTML ir CSS.</p>
+    </footer>
+
+</body>
+</html>
